@@ -30,6 +30,12 @@ namespace BlogApp.Infrastructure
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
             base.OnModelCreating(modelBuilder);
         }
+
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            if (!optionsBuilder.IsConfigured) return;
+            optionsBuilder.UseSqlServer(o => o.UseCompatibilityLevel(110));
+        }
     }
 
 }
