@@ -1,0 +1,35 @@
+﻿using BlogApp.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BlogApp.Infrastructure
+{
+    public class ApplicationDbContext : DbContext
+    {
+        public ApplicationDbContext()
+        {
+        }
+        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
+        {
+        }
+        public DbSet<User> Users => Set<User>();
+        public DbSet<Post> Posts => Set<Post>();
+        public DbSet<PostComment> PostComments => Set<PostComment>();
+        public DbSet<Tag> Tags => Set<Tag>();
+        public DbSet<Category> Categories => Set<Category>();
+        public DbSet<PostTag> PostTags => Set<PostTag>();
+        public DbSet<PostCategory> PostCategories => Set<PostCategory>();
+        public DbSet<PostMeta> PostMetas => Set<PostMeta>();
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
+            base.OnModelCreating(modelBuilder);
+        }
+    }
+
+}
