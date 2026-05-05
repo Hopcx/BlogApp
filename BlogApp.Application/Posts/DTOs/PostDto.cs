@@ -18,6 +18,7 @@ namespace BlogApp.Application.Posts.DTOs
         public int ViewCount { get; set; }
         public DateTime CreatedAt { get; set; }
         public DateTime? PublishedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
         public AuthorDto Author { get; set; } = null!;
         public List<string> Tags { get; set; } = new();
         public List<string> Categories { get; set; } = new();
