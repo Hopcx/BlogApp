@@ -18,12 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Comments\Commands\AddComment\" />
-    <Folder Include="Comments\Queries\GetCommentsByPost\" />
     <Folder Include="Common\Behaviors\" />
-    <Folder Include="Posts\Commands\DeletePost\" />
-    <Folder Include="Posts\Commands\UpdatePost\" />
-    <Folder Include="Posts\Queries\GetPostBySlug\" />
   </ItemGroup>
 
 </Project>
