@@ -1,3 +1,4 @@
+using BlogApp.API.Extensions;
 using BlogApp.Application;
 using BlogApp.Infrastructure;
 using BlogApp.Infrastructure.Persistence;
@@ -64,7 +65,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
-
+app.UseExceptionHandling();
 app.UseCors("AllowFrontend");
 app.UseHttpsRedirection();
 app.UseAuthentication();
