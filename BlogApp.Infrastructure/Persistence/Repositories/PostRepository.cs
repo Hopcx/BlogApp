@@ -48,7 +48,12 @@ namespace BlogApp.Infrastructure.Persistence.Repositories
         /// - Total: tổng số bài viết thỏa điều kiện.
         /// </returns>
         public async Task<(IEnumerable<Post> Items, int Total)> GetPagedAsync(
-            int page, int pageSize, string? status = null, CancellationToken ct = default)
+            int page, int pageSize,
+            string? status = null,
+            string? search = null,
+            Guid? categoryId = null,
+            string? tag = null,
+            CancellationToken ct = default)
         {
             var query = _dbSet
                 .Include(p => p.Author)
@@ -56,8 +61,25 @@ namespace BlogApp.Infrastructure.Persistence.Repositories
                 .Include(p => p.PostTags).ThenInclude(pt => pt.Tag)
                 .AsQueryable();
 
+            // Filter status
             if (!string.IsNullOrEmpty(status))
                 query = query.Where(p => p.Status == status);
+
+            // Filter search — tìm theo title hoặc excerpt
+            if (!string.IsNullOrEmpty(search))
+                query = query.Where(p =>
+                    p.Title.Contains(search) ||
+                    (p.Excerpt != null && p.Excerpt.Contains(search)));
+
+            // Filter category
+            if (categoryId.HasValue)
+                query = query.Where(p =>
+                    p.PostCategories.Any(pc => pc.CategoryId == categoryId.Value));
+
+            // Filter tag
+            if (!string.IsNullOrEmpty(tag))
+                query = query.Where(p =>
+                    p.PostTags.Any(pt => pt.Tag.Slug == tag));
 
             var total = await query.CountAsync(ct);
             var items = await query
