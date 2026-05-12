@@ -8,8 +8,14 @@ using System.Threading.Tasks;
 
 namespace BlogApp.Application.Posts.Queries.GetPosts
 {
-    public record GetPostsQuery(int Page = 1, int PageSize = 10, string? Status = null)
-     : IRequest<PagedResult<PostDto>>;
+    public record GetPostsQuery(
+        int Page = 1, 
+        int PageSize = 10,
+        string? Status = null,
+        string? Search = null,       
+        Guid? CategoryId = null,     
+        string? Tag = null          
+     ) : IRequest<PagedResult<PostDto>>;
 
     public class PagedResult<T>
     {

@@ -18,7 +18,13 @@ namespace BlogApp.Application.Posts.Queries.GetPosts
         public async Task<PagedResult<PostDto>> Handle(GetPostsQuery request, CancellationToken ct)
         {
             var (items, total) = await _uow.Posts.GetPagedAsync(
-                request.Page, request.PageSize, request.Status, ct);
+                request.Page,
+                request.PageSize,
+                request.Status,
+                request.Search,      
+                request.CategoryId,  
+                request.Tag,         
+                ct);
 
             var dtos = items.Select(p => new PostDto
             {

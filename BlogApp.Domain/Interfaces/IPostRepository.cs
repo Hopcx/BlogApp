@@ -19,20 +19,27 @@ namespace BlogApp.Domain.Interfaces
         Task<Post?> GetBySlugAsync(string slug, CancellationToken ct = default);
 
         /// <summary>
-        /// Lấy danh sách bài viết có phân trang, hỗ trợ lọc theo trạng thái.
+        /// Lấy danh sách bài viết theo phân trang, hỗ trợ tìm kiếm và lọc dữ liệu.
         /// </summary>
-        /// <param name="page">Số trang.</param>
-        /// <param name="pageSize">Số lượng bản ghi mỗi trang.</param>
-        /// <param name="status">Trạng thái bài viết (tuỳ chọn).</param>
-        /// <param name="ct">Token huỷ tác vụ.</param>
+        /// <param name="page">Số trang hiện tại.</param>
+        /// <param name="pageSize">Số lượng bài viết trên mỗi trang.</param>
+        /// <param name="status">Trạng thái bài viết cần lọc.</param>
+        /// <param name="search">Từ khóa tìm kiếm theo tiêu đề hoặc nội dung bài viết.</param>
+        /// <param name="categoryId">Id danh mục cần lọc.</param>
+        /// <param name="tag">Tên thẻ (tag) cần lọc.</param>
+        /// <param name="ct">Token dùng để huỷ tác vụ bất đồng bộ.</param>
         /// <returns>
         /// Tuple gồm:
-        /// - Items: danh sách bài viết trong trang hiện tại.
-        /// - Total: tổng số bài viết thỏa điều kiện.
+        /// - Items: danh sách bài viết của trang hiện tại.
+        /// - Total: tổng số bài viết thỏa điều kiện lọc.
         /// </returns>
         Task<(IEnumerable<Post> Items, int Total)> GetPagedAsync(
-            int page, int pageSize,
+            int page,
+            int pageSize,
             string? status = null,
+            string? search = null,
+            Guid? categoryId = null,
+            string? tag = null,
             CancellationToken ct = default);
 
         /// <summary>
