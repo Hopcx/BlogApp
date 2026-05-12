@@ -21,7 +21,11 @@ namespace BlogApp.API.Controllers
         public async Task<IActionResult> GetPosts(
             [FromQuery] int page = 1,
             [FromQuery] int pageSize = 10,
-            [FromQuery] string? status = null)
+            [FromQuery] string? status = null,
+            [FromQuery] string? search = null,      
+            [FromQuery] Guid? categoryId = null,    
+            [FromQuery] string? tag = null         
+            )
         {
             var result = await _mediator.Send(new GetPostsQuery(page, pageSize, status));
             return Ok(result);
