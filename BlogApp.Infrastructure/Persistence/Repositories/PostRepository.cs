@@ -53,6 +53,7 @@ namespace BlogApp.Infrastructure.Persistence.Repositories
             string? search = null,
             Guid? categoryId = null,
             string? tag = null,
+            Guid? authorId = null,
             CancellationToken ct = default)
         {
             var query = _dbSet
@@ -80,7 +81,8 @@ namespace BlogApp.Infrastructure.Persistence.Repositories
             if (!string.IsNullOrEmpty(tag))
                 query = query.Where(p =>
                     p.PostTags.Any(pt => pt.Tag.Slug == tag));
-
+            if (authorId.HasValue)
+                query = query.Where(p => p.AuthorId == authorId.Value);
             var total = await query.CountAsync(ct);
             var items = await query
                 .OrderByDescending(p => p.CreatedAt)

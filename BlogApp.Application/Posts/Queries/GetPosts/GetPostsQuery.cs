@@ -14,7 +14,8 @@ namespace BlogApp.Application.Posts.Queries.GetPosts
         string? Status = null,
         string? Search = null,       
         Guid? CategoryId = null,     
-        string? Tag = null          
+        string? Tag = null,
+         Guid? AuthorId = null
      ) : IRequest<PagedResult<PostDto>>;
 
     public class PagedResult<T>
