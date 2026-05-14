@@ -40,6 +40,7 @@ namespace BlogApp.Domain.Interfaces
             string? search = null,
             Guid? categoryId = null,
             string? tag = null,
+            Guid? authorId = null,
             CancellationToken ct = default);
 
         /// <summary>

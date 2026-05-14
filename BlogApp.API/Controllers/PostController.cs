@@ -24,7 +24,8 @@ namespace BlogApp.API.Controllers
             [FromQuery] string? status = null,
             [FromQuery] string? search = null,      
             [FromQuery] Guid? categoryId = null,    
-            [FromQuery] string? tag = null         
+            [FromQuery] string? tag = null ,
+            [FromQuery] Guid? authorId = null
             )
         {
             var result = await _mediator.Send(new GetPostsQuery(page, pageSize, status));
