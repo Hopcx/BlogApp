@@ -23,7 +23,8 @@ namespace BlogApp.Application.Posts.Queries.GetPosts
                 request.Status,
                 request.Search,      
                 request.CategoryId,  
-                request.Tag,         
+                request.Tag,  
+                request.AuthorId,
                 ct);
 
             var dtos = items.Select(p => new PostDto

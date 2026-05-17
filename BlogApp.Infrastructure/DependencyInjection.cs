@@ -27,8 +27,8 @@ namespace BlogApp.Infrastructure
 
             services.AddScoped<IUnitOfWork, UnitOfWork>(); 
             services.AddScoped<IJwtService, JwtService>();           
-            services.AddScoped<ISlugGenerator, SlugGenerator>();     
-
+            services.AddScoped<ISlugGenerator, SlugGenerator>();
+            services.AddScoped<IFileStorageService, LocalFileStorageService>();
             return services;
         }
     }
