@@ -59,7 +59,7 @@ builder.Services.AddCors(options =>
          .AllowAnyHeader().AllowAnyMethod()));
 
 var app = builder.Build();
-
+app.UseStaticFiles();
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
