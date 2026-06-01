@@ -38,11 +38,19 @@ namespace BlogApp.Application.Common.Interfaces
         /// </summary>
         ITagRepository Tags { get; }
 
+        IProjectRepository Projects { get; }
+        IExperienceRepository Experiences { get; }
+        ISkillRepository Skills { get; }
+        ICertificationRepository Certifications { get; }
+        IReviewRepository Reviews { get; }
+        IAboutRepository About { get; }
+
         /// <summary>
         /// Lưu tất cả thay đổi vào database.
         /// </summary>
         /// <param name="ct">Token huỷ tác vụ.</param>
         /// <returns>Số lượng bản ghi bị ảnh hưởng.</returns>
+        /// 
         Task<int> SaveChangesAsync(CancellationToken ct = default);
     }
 }
