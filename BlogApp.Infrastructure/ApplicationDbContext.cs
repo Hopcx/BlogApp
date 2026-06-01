@@ -24,6 +24,12 @@ namespace BlogApp.Infrastructure
         public DbSet<PostTag> PostTags => Set<PostTag>();
         public DbSet<PostCategory> PostCategories => Set<PostCategory>();
         public DbSet<PostMeta> PostMetas => Set<PostMeta>();
+        public DbSet<Project> Projects => Set<Project>();
+        public DbSet<Experience> Experiences => Set<Experience>();
+        public DbSet<Skill> Skills => Set<Skill>();
+        public DbSet<Certification> Certifications => Set<Certification>();
+        public DbSet<Review> Reviews => Set<Review>();
+        public DbSet<AboutInfo> AboutInfos => Set<AboutInfo>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

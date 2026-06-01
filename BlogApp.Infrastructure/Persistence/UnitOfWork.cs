@@ -19,6 +19,13 @@ namespace BlogApp.Infrastructure.Persistence
         public ICategoryRepository Categories { get; }
         public ITagRepository Tags { get; }
 
+        public IProjectRepository Projects { get; }
+        public IExperienceRepository Experiences { get; }
+        public ISkillRepository Skills { get; }
+        public ICertificationRepository Certifications { get; }
+        public IReviewRepository Reviews { get; }
+        public IAboutRepository About { get; }
+
         public UnitOfWork(ApplicationDbContext context)
         {
             _context = context;
@@ -27,6 +34,12 @@ namespace BlogApp.Infrastructure.Persistence
             Comments = new CommentRepository(context);
             Categories = new CategoryRepository(context);
             Tags = new TagRepository(context);
+            Projects = new ProjectRepository(context);
+            Experiences = new ExperienceRepository(context);
+            Skills = new SkillRepository(context);
+            Certifications = new CertificationRepository(context);
+            Reviews = new ReviewRepository(context);
+            About = new AboutRepository(context);
         }
 
         public async Task<int> SaveChangesAsync(CancellationToken ct = default)
