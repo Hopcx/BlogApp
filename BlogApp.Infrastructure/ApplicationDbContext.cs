@@ -39,8 +39,8 @@ namespace BlogApp.Infrastructure
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            if (!optionsBuilder.IsConfigured) return;
-            optionsBuilder.UseSqlServer(o => o.UseCompatibilityLevel(110));
+            //if (!optionsBuilder.IsConfigured) return;
+            //optionsBuilder.UseSqlServer(o => o.UseCompatibilityLevel(110)); chỉ bật khi sử dụng SQL Server có version 2012 trở xuống, nếu dùng SQL Server 2014 trở lên thì không cần
         }
     }
 
